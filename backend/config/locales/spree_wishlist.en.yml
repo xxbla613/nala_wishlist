@@ -1,0 +1,7 @@
+en:
+  spree:
+    permissions_catalog:
+      resources:
+        wishlist:
+          label: Wishlist
+          description: View wishlist rankings, product activity and manage sharing/display settings

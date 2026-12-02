@@ -1,0 +1,27 @@
+{
+  "name": "nala-wishlist-storefront",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./share": "./src/share.ts",
+    "./activity": "./src/activity.tsx",
+    "./activity-types": "./src/activity-types.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@spree/sdk": "^6.0.7",
+    "next": "^16.4.6",
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "server-only": "^0.0.1"
+  }
+}

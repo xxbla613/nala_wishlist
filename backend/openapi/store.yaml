@@ -1,0 +1,311 @@
+---
+openapi: 3.0.3
+info:
+  title: Nala Wishlist Store API
+  version: v3
+paths:
+  "/api/v3/store/wishlist/items/{product_id}":
+    parameters:
+    - name: product_id
+      in: path
+      required: true
+      schema:
+        type: string
+    delete:
+      summary: Remove a saved product across this customer’s native lists or this
+        guest browser
+      tags:
+      - Wishlist
+      operationId: store_wishlist_remove
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Spree-Wishlist-Token
+        in: header
+        required: false
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Removed; missing saves are a no-op
+    patch:
+      summary: Save one product idempotently
+      tags:
+      - Wishlist
+      operationId: store_wishlist_save
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Spree-Wishlist-Token
+        in: header
+        required: false
+        description: Required for guests; optional for authenticated customers.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Saved once per product
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                variant_id:
+                  type: string
+                  description: An available variant of the same product; defaults
+                    to the default variant.
+  "/api/v3/store/wishlist/items/merge":
+    post:
+      summary: Merge the guest browser list into the authenticated customer account
+      tags:
+      - Wishlist
+      operationId: store_wishlist_merge
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Spree-Wishlist-Token
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Merged atomically; duplicates removed; retry is safe
+  "/api/v3/store/wishlist/shares":
+    post:
+      summary: Create or reuse a read-only link to the entire current wishlist
+      tags:
+      - Wishlist
+      operationId: store_wishlist_share
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Spree-Wishlist-Token
+        in: header
+        required: false
+        description: Required for guests. Authenticated customers may use their bearer
+          session instead.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Opaque read-only token; list membership remains live
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                properties:
+                  data:
+                    type: object
+                    required:
+                    - token
+                    properties:
+                      token:
+                        type: string
+  "/api/v3/store/wishlist/shares/{token}":
+    parameters:
+    - name: token
+      in: path
+      required: true
+      description: The opaque token returned when sharing the list.
+      schema:
+        type: string
+    get:
+      summary: Read the visible products in a shared wishlist without signing in
+      tags:
+      - Wishlist
+      operationId: store_wishlist_shared_items
+      description: Returns live visible products with current storefront prices. Does
+        not return customer or visitor identity and does not permit modifying the
+        shared list.
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Visible shared products; a valid empty list returns an empty
+            array
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - product_id
+                      - variant_id
+                      - product
+                      properties:
+                        product_id:
+                          type: string
+                        variant_id:
+                          type: string
+                        product:
+                          type: object
+  "/api/v3/store/wishlist/config":
+    get:
+      summary: Read enabled wishlist sharing icons
+      tags:
+      - Wishlist
+      operationId: store_wishlist_config
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Public store-scoped boolean switches; no owner identity required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                properties:
+                  data:
+                    type: object
+                    required:
+                    - share_platforms
+                    properties:
+                      share_platforms:
+                        type: object
+                        additionalProperties:
+                          type: boolean
+  "/api/v3/store/wishlist/items":
+    get:
+      summary: List visible saved products for the current guest or customer
+      tags:
+      - Wishlist
+      operationId: store_wishlist_items
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Spree-Wishlist-Token
+        in: header
+        required: false
+        description: Opaque 64-character lowercase hexadecimal browser token. Account
+          sessions use native customer wishlists.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Saved visible products; empty when no list exists
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - product_id
+                      - variant_id
+                      - product
+                      properties:
+                        product_id:
+                          type: string
+                        variant_id:
+                          type: string
+                        product:
+                          type: object
+  "/api/v3/store/wishlist/activity":
+    post:
+      summary: Read display counts and record one visible product heartbeat
+      tags:
+      - Wishlist
+      operationId: wishlist_product_activity
+      security:
+      - api_key: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Spree-Wishlist-Activity
+        in: header
+        required: false
+        schema:
+          type: string
+          pattern: "^[0-9a-f]{64}$"
+        description: Opaque browser token required only when viewer display is enabled.
+          Never a customer identity.
+      responses:
+        '200':
+          description: Sales = saved base plus paid units in 24h; viewers = saved
+            base plus unique browsers in 90s. Null when disabled.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - product_id
+              properties:
+                product_id:
+                  type: string
+        required: true
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-spree-api-key
+      in: header
+      description: Publishable API key for store access
+    bearer_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for authenticated customers

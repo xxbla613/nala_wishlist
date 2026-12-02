@@ -1,0 +1,37 @@
+{
+  "wishlist": {
+    "title": "Liste de souhaits",
+    "add": "Ajouter aux favoris",
+    "saved": "Enregistré",
+    "removeFromWishlist": "Retirer de la liste de souhaits",
+    "remove": "Retirer {name} des favoris",
+    "added": "Ajouté aux favoris",
+    "removed": "Retiré des favoris",
+    "saveError": "Impossible de modifier la liste. Veuillez réessayer.",
+    "guestHint": "Enregistrez vos favoris ici. Connectez-vous pour les conserver sur tous vos appareils.",
+    "signIn": "Se connecter",
+    "loading": "Chargement des favoris",
+    "loadError": "Impossible de charger la liste.",
+    "retry": "Réessayer",
+    "count": "{count, plural, one {# produit enregistré} other {# produits enregistrés}}",
+    "empty": "Votre liste de souhaits est vide.",
+    "shop": "Continuer les achats",
+    "product": "Produit",
+    "price": "Prix",
+    "stockStatus": "Disponibilité",
+    "actions": "Actions",
+    "unavailable": "Indisponible",
+    "returnToShop": "Retour à la boutique",
+    "shareOn": "Partager sur {platform}",
+    "shareUrl": "Lien de la liste de souhaits",
+    "shareError": "Impossible de créer le lien. Veuillez réessayer.",
+    "sharedTitle": "Liste de souhaits partagée",
+    "sharedHint": "Découvrez cette liste partagée et ajoutez vos favoris au panier.",
+    "myWishlist": "Ma liste de souhaits",
+    "sharedEmpty": "Cette liste de souhaits partagée est actuellement vide."
+  },
+  "productDetail": {
+    "sold": "{count} vendus au cours des {hours} dernières heures",
+    "viewing": "personnes consultent cet article en ce moment"
+  }
+}

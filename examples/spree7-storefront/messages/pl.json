@@ -1,0 +1,37 @@
+{
+  "wishlist": {
+    "title": "Lista życzeń",
+    "add": "Dodaj do ulubionych",
+    "saved": "Zapisano",
+    "removeFromWishlist": "Usuń z listy życzeń",
+    "remove": "Usuń {name} z ulubionych",
+    "added": "Dodano do ulubionych",
+    "removed": "Usunięto z ulubionych",
+    "saveError": "Nie udało się zaktualizować listy. Spróbuj ponownie.",
+    "guestHint": "Zapisz ulubione produkty. Zaloguj się, aby zachować je na wszystkich urządzeniach.",
+    "signIn": "Zaloguj się",
+    "loading": "Ładowanie ulubionych",
+    "loadError": "Nie udało się wczytać listy.",
+    "retry": "Spróbuj ponownie",
+    "count": "{count, plural, one {# zapisany produkt} few {# zapisane produkty} many {# zapisanych produktów} other {# zapisanych produktów}}",
+    "empty": "Twoja lista życzeń jest pusta.",
+    "shop": "Kontynuuj zakupy",
+    "product": "Produkt",
+    "price": "Cena",
+    "stockStatus": "Dostępność",
+    "actions": "Działania",
+    "unavailable": "Niedostępny",
+    "returnToShop": "Wróć do sklepu",
+    "shareOn": "Udostępnij w {platform}",
+    "shareUrl": "Link do listy życzeń",
+    "shareError": "Nie udało się utworzyć linku. Spróbuj ponownie.",
+    "sharedTitle": "Udostępniona lista życzeń",
+    "sharedHint": "Przeglądaj udostępnioną listę i dodaj ulubione produkty do koszyka.",
+    "myWishlist": "Moja lista życzeń",
+    "sharedEmpty": "Ta udostępniona lista życzeń jest obecnie pusta."
+  },
+  "productDetail": {
+    "sold": "Sprzedano {count} w ciągu ostatnich {hours} godzin",
+    "viewing": "osoby oglądają teraz ten produkt"
+  }
+}

@@ -1,0 +1,451 @@
+---
+openapi: 3.0.3
+info:
+  title: Nala Wishlist Admin API
+  version: v3
+paths:
+  "/api/v3/admin/wishlist/rankings":
+    get:
+      summary: Rank products by their current wishlist audience
+      tags:
+      - Wishlist
+      operationId: wishlist_rankings
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 200
+      description: |-
+        Counts each customer or unexpired guest browser once per product. Variants and lists are deduplicated. Removal decreases the count. Private identities are never returned.
+
+        **Required scope:** `read_wishlist` (for API-key authentication).
+      responses:
+        '200':
+          description: Current product rankings and global store summary
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - rank
+                      - product_id
+                      - name
+                      - slug
+                      - wishlist_count
+                      - customer_count
+                      - guest_count
+                      properties:
+                        rank:
+                          type: integer
+                        product_id:
+                          type: string
+                        name:
+                          type: string
+                        slug:
+                          type: string
+                        wishlist_count:
+                          type: integer
+                        customer_count:
+                          type: integer
+                        guest_count:
+                          type: integer
+                  meta:
+                    type: object
+                    required:
+                    - page
+                    - limit
+                    - count
+                    - pages
+                    - summary
+                    properties:
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      count:
+                        type: integer
+                      pages:
+                        type: integer
+                      summary:
+                        type: object
+                        required:
+                        - saves
+                        - people
+                        - products
+                        properties:
+                          saves:
+                            type: integer
+                          people:
+                            type: integer
+                          products:
+                            type: integer
+  "/api/v3/admin/wishlist/settings":
+    patch:
+      summary: Update wishlist sharing switches
+      tags:
+      - Wishlist
+      operationId: wishlist_update_settings
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      description: |-
+        Merge supported boolean switches with current settings. Disabling all icons hides Share.
+
+        **Required scope:** `update_wishlist` (for API-key authentication).
+      responses:
+        '200':
+          description: Updated switches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - share_platforms
+              properties:
+                share_platforms:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    facebook:
+                      type: boolean
+                    twitter:
+                      type: boolean
+                    linkedin:
+                      type: boolean
+                    tumblr:
+                      type: boolean
+                    reddit:
+                      type: boolean
+                    stumbleupon:
+                      type: boolean
+                    telegram:
+                      type: boolean
+                    whatsapp:
+                      type: boolean
+                    pocket:
+                      type: boolean
+                    digg:
+                      type: boolean
+                    vk:
+                      type: boolean
+                    email:
+                      type: boolean
+                    link:
+                      type: boolean
+        required: true
+    get:
+      summary: Read wishlist sharing switches
+      tags:
+      - Wishlist
+      operationId: wishlist_settings
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      description: "**Required scope:** `read_wishlist` (for API-key authentication)."
+      responses:
+        '200':
+          description: Store-scoped switches; all enabled by default
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                properties:
+                  data:
+                    type: object
+                    required:
+                    - share_platforms
+                    properties:
+                      share_platforms:
+                        type: object
+                        additionalProperties:
+                          type: boolean
+                      updated_at:
+                        type: string
+                        nullable: true
+  "/api/v3/admin/wishlist/displays/{kind}/{product_id}":
+    parameters:
+    - name: kind
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - sales
+        - viewers
+    - name: product_id
+      in: path
+      required: true
+      schema:
+        type: string
+    patch:
+      summary: Save one product virtual base and display switch
+      tags:
+      - Wishlist
+      operationId: wishlist_update_display
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      description: "**Required scope:** `update_wishlist` (for API-key authentication)."
+      responses:
+        '200':
+          description: Saved product configuration
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - virtual_quantity
+              - enabled
+              properties:
+                virtual_quantity:
+                  type: integer
+                  minimum: 0
+                  maximum: 1000000
+                enabled:
+                  type: boolean
+        required: true
+  "/api/v3/admin/wishlist/displays/{kind}/settings":
+    parameters:
+    - name: kind
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - sales
+        - viewers
+    patch:
+      summary: Toggle the global storefront display
+      tags:
+      - Wishlist
+      operationId: wishlist_display_settings
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      description: "**Required scope:** `update_wishlist` (for API-key authentication)."
+      responses:
+        '200':
+          description: Saved global switch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - enabled
+              properties:
+                enabled:
+                  type: boolean
+        required: true
+  "/api/v3/admin/wishlist/displays/{kind}/generate":
+    parameters:
+    - name: kind
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - sales
+        - viewers
+    post:
+      summary: Generate saved random virtual bases for active products
+      tags:
+      - Wishlist
+      operationId: wishlist_generate_displays
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      description: "**Required scope:** `create_wishlist` (for API-key authentication)."
+      responses:
+        '200':
+          description: Bases replaced; product switches preserved; limit 10000 products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - target
+              - minimum
+              - maximum
+              properties:
+                target:
+                  type: string
+                  enum:
+                  - selected
+                  - filtered
+                  - all
+                minimum:
+                  type: integer
+                  minimum: 0
+                  maximum: 1000000
+                maximum:
+                  type: integer
+                  minimum: 0
+                  maximum: 1000000
+                product_ids:
+                  type: array
+                  maxItems: 1000
+                  items:
+                    type: string
+                search:
+                  type: string
+                  maxLength: 200
+        required: true
+  "/api/v3/admin/wishlist/displays/{kind}":
+    parameters:
+    - name: kind
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - sales
+        - viewers
+    get:
+      summary: Read per-product virtual and actual counts
+      tags:
+      - Wishlist
+      operationId: wishlist_displays
+      security:
+      - api_key: []
+        bearer_auth: []
+      parameters:
+      - name: x-spree-api-key
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 200
+      - name: channel_id
+        in: query
+        required: false
+        schema:
+          type: string
+      description: "**Required scope:** `read_wishlist` (for API-key authentication)."
+      responses:
+        '200':
+          description: Paginated active products, display switches and channel statistics
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-spree-api-key
+      in: header
+      description: Secret API key for admin access
+    bearer_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for admin user authentication

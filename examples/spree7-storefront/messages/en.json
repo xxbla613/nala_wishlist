@@ -1,0 +1,37 @@
+{
+  "wishlist": {
+    "title": "Wishlist",
+    "add": "Add to wishlist",
+    "saved": "Saved",
+    "removeFromWishlist": "Remove from wishlist",
+    "remove": "Remove {name} from wishlist",
+    "added": "Added to your wishlist",
+    "removed": "Removed from your wishlist",
+    "saveError": "Could not update your wishlist. Please try again.",
+    "guestHint": "Save your favourites here. Sign in to keep them across devices.",
+    "signIn": "Sign in",
+    "loading": "Loading wishlist",
+    "loadError": "Could not load your wishlist.",
+    "retry": "Try again",
+    "count": "{count, plural, one {# saved product} other {# saved products}}",
+    "empty": "Your wishlist is empty.",
+    "shop": "Continue shopping",
+    "product": "Product",
+    "price": "Price",
+    "stockStatus": "Stock status",
+    "actions": "Actions",
+    "unavailable": "Unavailable",
+    "returnToShop": "Return to shop",
+    "shareOn": "Share on {platform}",
+    "shareUrl": "Wishlist link",
+    "shareError": "Unable to create your share link. Please try again.",
+    "sharedTitle": "Shared wishlist",
+    "sharedHint": "Explore this shared wishlist and add your favourites to your cart.",
+    "myWishlist": "My wishlist",
+    "sharedEmpty": "This shared wishlist is currently empty."
+  },
+  "productDetail": {
+    "sold": "{count} sold in last {hours} hours",
+    "viewing": "people are viewing this right now"
+  }
+}

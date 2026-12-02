@@ -1,0 +1,37 @@
+{
+  "wishlist": {
+    "title": "Wunschliste",
+    "add": "Zur Wunschliste",
+    "saved": "Gespeichert",
+    "removeFromWishlist": "Von der Wunschliste entfernen",
+    "remove": "{name} von der Wunschliste entfernen",
+    "added": "Zur Wunschliste hinzugefügt",
+    "removed": "Von der Wunschliste entfernt",
+    "saveError": "Wunschliste konnte nicht aktualisiert werden. Bitte erneut versuchen.",
+    "guestHint": "Speichern Sie Ihre Favoriten. Melden Sie sich an, um sie geräteübergreifend zu behalten.",
+    "signIn": "Anmelden",
+    "loading": "Wunschliste wird geladen",
+    "loadError": "Wunschliste konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "count": "{count, plural, one {# gespeichertes Produkt} other {# gespeicherte Produkte}}",
+    "empty": "Ihre Wunschliste ist leer.",
+    "shop": "Weiter einkaufen",
+    "product": "Produkt",
+    "price": "Preis",
+    "stockStatus": "Verfügbarkeit",
+    "actions": "Aktionen",
+    "unavailable": "Nicht verfügbar",
+    "returnToShop": "Zurück zum Shop",
+    "shareOn": "Auf {platform} teilen",
+    "shareUrl": "Wunschlisten-Link",
+    "shareError": "Der Link konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "sharedTitle": "Geteilte Wunschliste",
+    "sharedHint": "Entdecke diese geteilte Wunschliste und lege deine Favoriten in den Warenkorb.",
+    "myWishlist": "Meine Wunschliste",
+    "sharedEmpty": "Diese geteilte Wunschliste ist derzeit leer."
+  },
+  "productDetail": {
+    "sold": "{count} in den letzten {hours} Stunden verkauft",
+    "viewing": "Personen sehen sich diesen Artikel gerade an"
+  }
+}
